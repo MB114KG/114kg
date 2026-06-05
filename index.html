@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>114KG → BOXEUR 🥊 | Mon Programme</title>
+  <meta name="description" content="Tableau de bord personnel – Nutrition, Entraînement et Programme journalier heure par heure." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a12;
+      --surface: #12121e;
+      --card: #1a1a2e;
+      --card2: #16213e;
+      --border: rgba(255,255,255,0.07);
+      --accent: #f97316;
+      --accent2: #6366f1;
+      --accent3: #10b981;
+      --accent4: #f43f5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --radius: 16px;
+      --glow: 0 0 20px rgba(249,115,22,0.3);
+      --glow2: 0 0 20px rgba(99,102,241,0.3);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 90px;
+    }
+
+    /* ===================== HEADER ===================== */
+    .header {
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a0a2e 50%, #0a1a1f 100%);
+      padding: 24px 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--accent), #dc2626);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      box-shadow: var(--glow);
+    }
+    .logo-text { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo-sub { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .live-time {
+      font-size: 13px; font-weight: 700;
+      color: var(--accent);
+      background: rgba(249,115,22,0.1);
+      border: 1px solid rgba(249,115,22,0.2);
+      padding: 6px 12px; border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Day selector */
+    .day-selector {
+      display: flex; gap: 8px; overflow-x: auto;
+      scrollbar-width: none; padding-bottom: 2px;
+    }
+    .day-selector::-webkit-scrollbar { display: none; }
+    .day-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-size: 12px; font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .day-btn:hover { background: rgba(249,115,22,0.1); color: var(--accent); border-color: rgba(249,115,22,0.3); }
+    .day-btn.active {
+      background: linear-gradient(135deg, var(--accent), #dc2626);
+      color: white; border-color: transparent;
+      box-shadow: var(--glow);
+      transform: translateY(-1px);
+    }
+
+    /* ===================== MAIN ===================== */
+    .main { padding: 16px; max-width: 480px; margin: 0 auto; }
+
+    /* ===================== STATS ROW ===================== */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 10px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 10px;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .stat-val { font-size: 20px; font-weight: 900; color: var(--accent); }
+    .stat-lbl { font-size: 10px; color: var(--muted); font-weight: 600; margin-top: 2px; letter-spacing: 0.3px; }
+
+    /* ===================== SECTION TITLE ===================== */
+    .section-title {
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 1px;
+      margin: 20px 0 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* ===================== TIMELINE ===================== */
+    .timeline { position: relative; }
+    .timeline-item {
+      display: flex; gap: 14px;
+      margin-bottom: 12px;
+      animation: fadeUp 0.4s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .timeline-time {
+      flex-shrink: 0;
+      width: 52px; text-align: right;
+      padding-top: 14px;
+    }
+    .time-label {
+      font-size: 12px; font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .time-period { font-size: 9px; color: var(--muted); margin-top: 2px; }
+
+    .timeline-connector {
+      flex-shrink: 0; width: 2px;
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: 18px;
+    }
+    .timeline-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      flex-shrink: 0;
+    }
+    .timeline-line {
+      width: 2px; flex: 1;
+      background: linear-gradient(to bottom, var(--accent) 0%, transparent 100%);
+      opacity: 0.3; margin-top: 4px;
+    }
+
+    .timeline-card {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      transition: all 0.25s;
+      cursor: pointer;
+      position: relative; overflow: hidden;
+    }
+    .timeline-card:hover { transform: translateX(3px); border-color: rgba(249,115,22,0.3); }
+    .timeline-card.active-now {
+      border-color: rgba(249,115,22,0.5);
+      background: linear-gradient(135deg, rgba(249,115,22,0.08), var(--card));
+      box-shadow: var(--glow);
+    }
+    .timeline-card.active-now::before {
+      content: '🔴 EN COURS';
+      position: absolute; top: 8px; right: 10px;
+      font-size: 9px; font-weight: 700; color: var(--accent);
+      background: rgba(249,115,22,0.15);
+      padding: 2px 7px; border-radius: 8px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+    .tc-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10px; font-weight: 700;
+      padding: 3px 9px; border-radius: 8px;
+      margin-bottom: 8px;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .badge-food { background: rgba(16,185,129,0.15); color: #10b981; }
+    .badge-sport { background: rgba(249,115,22,0.15); color: #f97316; }
+    .badge-rest { background: rgba(148,163,184,0.1); color: var(--muted); }
+    .badge-work { background: rgba(99,102,241,0.15); color: #818cf8; }
+    .badge-sleep { background: rgba(30,41,59,0.8); color: #64748b; border: 1px solid #1e293b; }
+
+    .tc-title { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .tc-detail {
+      font-size: 12px; color: var(--muted); line-height: 1.6;
+      display: none;
+    }
+    .tc-detail.open { display: block; }
+    .tc-kcal {
+      margin-top: 8px; display: flex; gap: 12px;
+    }
+    .kcal-chip {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600;
+      color: var(--accent); 
+    }
+    .kcal-chip.prot { color: var(--accent2); }
+
+    /* ===================== SPORT BLOCK ===================== */
+    .sport-block {
+      background: linear-gradient(135deg, rgba(249,115,22,0.08), rgba(220,38,38,0.05));
+      border: 1px solid rgba(249,115,22,0.2);
+      border-radius: var(--radius);
+      padding: 16px; margin-bottom: 12px;
+    }
+    .sport-header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .sport-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #dc2626);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      box-shadow: var(--glow);
+    }
+    .sport-title { font-size: 15px; font-weight: 800; }
+    .sport-time { font-size: 12px; color: var(--muted); }
+    .exercise-list { display: flex; flex-direction: column; gap: 8px; }
+    .exercise-row {
+      background: rgba(255,255,255,0.04);
+      border-radius: 10px; padding: 10px 12px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .ex-num {
+      width: 22px; height: 22px; border-radius: 6px;
+      background: rgba(249,115,22,0.2); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 800; flex-shrink: 0;
+    }
+    .ex-info { flex: 1; }
+    .ex-name { font-size: 13px; font-weight: 600; }
+    .ex-detail { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .ex-sets {
+      font-size: 12px; font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* ===================== PROGRESS BAR ===================== */
+    .progress-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px; margin-bottom: 12px;
+    }
+    .progress-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px;
+    }
+    .progress-title { font-size: 13px; font-weight: 700; }
+    .progress-val { font-size: 13px; font-weight: 700; color: var(--accent); }
+    .progress-bar-bg {
+      width: 100%; height: 10px; background: rgba(255,255,255,0.07);
+      border-radius: 10px; overflow: hidden; margin-bottom: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%; border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), #dc2626);
+      box-shadow: 0 0 10px rgba(249,115,22,0.4);
+      transition: width 1s ease;
+    }
+    .progress-labels {
+      display: flex; justify-content: space-between;
+      font-size: 10px; color: var(--muted); font-weight: 600;
+    }
+
+    /* ===================== MACROS ===================== */
+    .macros-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
+    .macro-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 8px; text-align: center;
+    }
+    .macro-val { font-size: 18px; font-weight: 900; }
+    .macro-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .macro-kcal .macro-val { color: #f97316; }
+    .macro-prot .macro-val { color: #6366f1; }
+    .macro-water .macro-val { color: #06b6d4; }
+
+    /* ===================== CHECKLIST ===================== */
+    .checklist { display: flex; flex-direction: column; gap: 6px; }
+    .check-item {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .check-item:active { transform: scale(0.98); }
+    .check-item.done { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.2); }
+    .check-box {
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.2s;
+      font-size: 13px;
+    }
+    .check-item.done .check-box {
+      background: var(--accent3); border-color: var(--accent3);
+    }
+    .check-item.done .check-box::after { content: '✓'; color: white; font-weight: 800; }
+    .check-text { font-size: 13px; font-weight: 500; flex: 1; }
+    .check-item.done .check-text { text-decoration: line-through; color: var(--muted); }
+
+    /* ===================== NAV ===================== */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(18,18,30,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-around;
+      padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+      z-index: 200;
+    }
+    .nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 16px; border-radius: 12px;
+      cursor: pointer; border: none; background: none;
+      color: var(--muted); transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-icon { font-size: 20px; }
+    .nav-label { font-size: 10px; font-weight: 600; letter-spacing: 0.3px; }
+
+    /* ===================== TABS ===================== */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===================== SHOP LIST ===================== */
+    .shop-category { margin-bottom: 20px; }
+    .shop-cat-title {
+      font-size: 13px; font-weight: 700; color: var(--accent);
+      margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+    }
+    .shop-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 6px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .shop-item.got { background: rgba(16,185,129,0.07); border-color: rgba(16,185,129,0.2); }
+    .shop-name { font-size: 13px; font-weight: 500; }
+    .shop-item.got .shop-name { text-decoration: line-through; color: var(--muted); }
+    .shop-qty { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+    /* ===================== PROGRESS TAB ===================== */
+    .weight-input-section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; margin-bottom: 16px;
+    }
+    .weight-input-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+    .weight-input {
+      flex: 1; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 14px; color: var(--text);
+      font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 700;
+      text-align: center;
+    }
+    .weight-input:focus { outline: none; border-color: var(--accent); }
+    .weight-save-btn {
+      background: linear-gradient(135deg, var(--accent), #dc2626);
+      color: white; border: none; border-radius: 12px;
+      padding: 12px 18px; font-size: 13px; font-weight: 700;
+      cursor: pointer; font-family: 'Inter', sans-serif;
+      box-shadow: var(--glow);
+    }
+    .week-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; border-radius: 10px;
+      background: rgba(255,255,255,0.03); margin-bottom: 6px;
+    }
+    .week-label { font-size: 13px; font-weight: 600; }
+    .week-target { font-size: 12px; color: var(--muted); }
+    .week-actual { font-size: 13px; font-weight: 700; }
+    .week-actual.on-track { color: var(--accent3); }
+    .week-actual.late { color: var(--accent4); }
+    .week-actual.pending { color: var(--muted); }
+
+    /* ===================== TIPS ===================== */
+    .tip-card {
+      background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(99,102,241,0.05));
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+    }
+    .tip-emoji { font-size: 24px; margin-bottom: 6px; }
+    .tip-title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .tip-text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+    /* Animations for tab switch */
+    .tab-content.active { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+    /* Glow accent line */
+    .glow-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 20px 0; opacity: 0.3;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="header">
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-icon">🥊</div>
+      <div>
+        <div class="logo-text">BOXEUR MODE</div>
+        <div class="logo-sub">114kg → 106kg • Programme Complet</div>
+      </div>
+    </div>
+    <div class="live-time" id="liveTime">00:00</div>
+  </div>
+  <div class="day-selector" id="daySelector">
+    <button class="day-btn" data-day="0" onclick="selectDay(0)">Lun</button>
+    <button class="day-btn" data-day="1" onclick="selectDay(1)">Mar</button>
+    <button class="day-btn" data-day="2" onclick="selectDay(2)">Mer</button>
+    <button class="day-btn" data-day="3" onclick="selectDay(3)">Jeu</button>
+    <button class="day-btn" data-day="4" onclick="selectDay(4)">Ven</button>
+    <button class="day-btn" data-day="5" onclick="selectDay(5)">Sam</button>
+    <button class="day-btn" data-day="6" onclick="selectDay(6)">Dim</button>
+  </div>
+</header>
+
+<!-- ==================== MAIN ==================== -->
+<main class="main">
+
+  <!-- TAB: AUJOURD'HUI -->
+  <div class="tab-content active" id="tab-today">
+    
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" id="statKcal">1700</div>
+        <div class="stat-lbl">kcal/jour</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statProt">153g</div>
+        <div class="stat-lbl">protéines</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="statSport">💪</div>
+        <div class="stat-lbl" id="statSportLbl">Séance</div>
+      </div>
+    </div>
+
+    <!-- Day label -->
+    <div class="section-title" id="dayLabel">📅 LUNDI – PLANNING HEURE PAR HEURE</div>
+
+    <!-- Timeline -->
+    <div class="timeline" id="timeline"></div>
+
+    <!-- Sport block -->
+    <div id="sportBlock"></div>
+
+    <!-- Checklist -->
+    <div class="section-title">✅ MISSIONS DU JOUR</div>
+    <div class="checklist" id="checklist"></div>
+
+    <!-- Macros -->
+    <div class="section-title">📊 MACROS DU JOUR</div>
+    <div class="macros-row">
+      <div class="macro-card macro-kcal">
+        <div class="macro-val" id="macroKcal">1700</div>
+        <div class="macro-lbl">Kcal total</div>
+      </div>
+      <div class="macro-card macro-prot">
+        <div class="macro-val" id="macroProt">153g</div>
+        <div class="macro-lbl">Protéines</div>
+      </div>
+      <div class="macro-card macro-water">
+        <div class="macro-val">2L</div>
+        <div class="macro-lbl">Eau min.</div>
+      </div>
+    </div>
+
+    <!-- Progress bar du jour -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <div class="progress-title">🔥 Progression journée</div>
+        <div class="progress-val" id="dayProgressVal">0%</div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="dayProgressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span>Réveil</span>
+        <span>Travail</span>
+        <span>Sport</span>
+        <span>Dîner</span>
+        <span>Nuit</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB: NUTRITION -->
+  <div class="tab-content" id="tab-nutrition">
+    <div class="section-title">🍽️ PROGRAMME NUTRITIONNEL SEMAINE</div>
+    <div id="nutritionContent"></div>
+
+    <div class="section-title" style="margin-top:24px">⚖️ GRAMMAGES DE RÉFÉRENCE</div>
+    <div id="grammagesContent"></div>
+  </div>
+
+  <!-- TAB: SPORT -->
+  <div class="tab-content" id="tab-sport">
+    <div class="section-title">🥊 PROGRAMME BASIC FIT – SEMAINE TYPE</div>
+    <div id="sportWeekContent"></div>
+    
+    <div class="section-title" style="margin-top:20px">📈 TRACKER DE CHARGES</div>
+    <div class="weight-input-section">
+      <div class="progress-title">Note tes poids par exercice ici :</div>
+      <div id="chargesTracker"></div>
+    </div>
+  </div>
+
+  <!-- TAB: COURSES -->
+  <div class="tab-content" id="tab-shop">
+    <div class="section-title">🛒 LISTE DE COURSES HEBDO</div>
+    <div id="shopContent"></div>
+  </div>
+
+  <!-- TAB: PROGRÈS -->
+  <div class="tab-content" id="tab-progress">
+    <div class="section-title">⚖️ SUIVI POIDS – OBJECTIF AOÛT</div>
+    
+    <!-- Progress global -->
+    <div class="progress-section" style="margin-bottom:16px">
+      <div class="progress-header">
+        <div class="progress-title">Transformation 114 → 106 kg</div>
+        <div class="progress-val" id="globalProgressVal">0%</div>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="globalProgressBar" style="width:0%"></div>
+      </div>
+      <div class="progress-labels">
+        <span>114 kg</span>
+        <span>Départ</span>
+        <span>-4 kg</span>
+        <span>-8 kg</span>
+        <span>106 kg</span>
+      </div>
+    </div>
+
+    <!-- Poids current -->
+    <div class="weight-input-section">
+      <div class="progress-title">📝 Entrer mon poids du lundi matin :</div>
+      <div class="weight-input-row">
+        <input type="number" class="weight-input" id="weightInput" placeholder="ex: 113.5" step="0.1" min="90" max="130" />
+        <button class="weight-save-btn" onclick="saveWeight()">Sauver</button>
+      </div>
+    </div>
+
+    <div class="section-title">📅 SUIVI SEMAINE PAR SEMAINE</div>
+    <div id="weekTracker"></div>
+
+    <!-- Composition -->
+    <div class="section-title" style="margin-top:20px">🧬 COMPOSITION CORPORELLE</div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-val" style="color:#f43f5e">43kg</div>
+        <div class="stat-lbl">Graisse départ</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:#10b981">37kg</div>
+        <div class="stat-lbl">Graisse cible</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" style="color:#6366f1">42kg</div>
+        <div class="stat-lbl">Muscles</div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="section-title" style="margin-top:20px">💡 RÈGLES D'OR</div>
+    <div class="tip-card">
+      <div class="tip-emoji">⚖️</div>
+      <div class="tip-title">Peser chaque lundi matin</div>
+      <div class="tip-text">À jeun, après les toilettes, avant de manger ou boire. Toujours dans les mêmes conditions pour avoir un chiffre fiable.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">🥗</div>
+      <div class="tip-title">Règle de l'assiette</div>
+      <div class="tip-text">50% légumes • 25% protéines • 25% féculents complets. 1 c.à.s d'huile d'olive à froid. Toujours.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">💧</div>
+      <div class="tip-title">Hydratation</div>
+      <div class="tip-text">Minimum 2L d'eau par jour. Gourde sur ton bureau. Aucune calorie liquide (zéro soda, zéro alcool).</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-emoji">😴</div>
+      <div class="tip-title">Sommeil = clé de la perte de poids</div>
+      <div class="tip-text">7 à 8h par nuit. Un manque de sommeil bloque la perte de poids en augmentant tes hormones de la faim le lendemain.</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== NAV ==================== -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-today" onclick="switchTab('today')">
+    <span class="nav-icon">📅</span>
+    <span class="nav-label">Aujourd'hui</span>
+  </button>
+  <button class="nav-btn" id="nav-nutrition" onclick="switchTab('nutrition')">
+    <span class="nav-icon">🍽️</span>
+    <span class="nav-label">Nutrition</span>
+  </button>
+  <button class="nav-btn" id="nav-sport" onclick="switchTab('sport')">
+    <span class="nav-icon">🥊</span>
+    <span class="nav-label">Sport</span>
+  </button>
+  <button class="nav-btn" id="nav-shop" onclick="switchTab('shop')">
+    <span class="nav-icon">🛒</span>
+    <span class="nav-label">Courses</span>
+  </button>
+  <button class="nav-btn" id="nav-progress" onclick="switchTab('progress')">
+    <span class="nav-icon">📈</span>
+    <span class="nav-label">Progrès</span>
+  </button>
+</nav>
+
+<script>
+// ===================== DATA =====================
+const DAYS = ['LUNDI','MARDI','MERCREDI','JEUDI','VENDREDI','SAMEDI','DIMANCHE'];
+const DAY_LABELS = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+
+const scheduleData = {
+  LUNDI: {
+    hasSport: true,
+    sportType: 'FORCE + CARDIO BOXEUR',
+    kcal: 1700, prot: 153,
+    timeline: [
+      { time:'06:30', label:'Réveil', type:'rest', title:'☀️ Réveil & Routine', detail:'Bois un grand verre d\'eau dès le réveil. Prépare ton sac de sport (casque, serviette, gourde). Gourde sur le bureau.', badge:'rest' },
+      { time:'07:30', label:'Petit-déj', type:'food', title:'🍳 Petit-Déjeuner Salé', detail:'• 3 œufs entiers (150g) – à la poêle\n• 2 tranches blanc de dinde (60g)\n• 2 tranches pain complet (80g)\n• Café/Thé sans sucre + grand verre d\'eau', kcal:450, prot:35, badge:'food' },
+      { time:'09:00', label:'Boulot', type:'work', title:'💼 Alternance Compta', detail:'Au bureau. Gourde d\'eau sur le bureau. Tupperware dans le frigo.', badge:'work' },
+      { time:'12:30', label:'Déjeuner', type:'food', title:'🥡 Tupperware Bureau', detail:'• 150g blanc de poulet cuit\n• 150g riz cuit\n• 200g champignons (conserve)\n• 1 c.à.s huile d\'olive (à froid)\nChauffer 2 min micro-ondes, ajouter l\'huile après.', kcal:550, prot:48, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🥜 Collation Anti-Stress', detail:'• 200g Skyr nature\n• 20g amandes (~20 amandes)\n• 1 grand verre d\'eau\nManger lentement pour apaiser le stress de fin de journée.', kcal:220, prot:25, badge:'food' },
+      { time:'18:00', label:'Sport', type:'sport', title:'🥊 Basic Fit – Séance 1', detail:'Poussée + Cardio Boxeur\n• Voir programme détaillé dans l\'onglet Sport', kcal:0, prot:0, badge:'sport' },
+      { time:'19:10', label:'Douche', type:'rest', title:'🚿 Douche & Retour', detail:'Douche à la salle. Rentre chez toi. Commence à préparer ton dîner.', badge:'rest' },
+      { time:'20:00', label:'Dîner', type:'food', title:'🍽️ Dîner Post-Sport', detail:'• 150g viande hachée 5% cuite\n• 200g pommes de terre vapeur\n• 200g haricots verts (conserve)\nCuire la viande 5 min. Saler, poivrer. Manger en 20 min minimum.', kcal:480, prot:45, badge:'food' },
+      { time:'22:30', label:'Coucher', type:'sleep', title:'🌙 Sommeil Réparateur', detail:'Téléphone en mode avion ou silencieux. Objectif : 7h30 minimum. Le sommeil = perte de poids.', badge:'sleep' },
+    ],
+    sport: {
+      title: 'LUNDI — Séance 1 : POUSSÉE + CARDIO',
+      time: '18h00 – 19h10 (70 minutes)',
+      phases: [
+        { phase:'Échauffement (18h00–18h15)', exercises:[{ name:'Vélo Elliptique', sets:'10 minutes', rest:'Continu', tip:'Réveille le cœur. Zéro impact.' }] },
+        { phase:'Renfort – Poussée (18h15–18h45)', exercises:[
+          { name:'Développé assis (Chest Press)', sets:'4 × 10-12 reps', rest:'1min30', tip:'Contrôler la descente.' },
+          { name:'Développé Épaules guidé', sets:'3 × 10 reps', rest:'1min30', tip:'Verrouiller les abdos.' },
+          { name:'Gainage Planche', sets:'3 × 45 sec', rest:'1min', tip:'Dos droit, respire.' },
+        ]},
+        { phase:'Cardio Boxeur (18h45–19h05)', exercises:[{ name:'Marche Inclinée (Tapis)', sets:'20 min – Pente 8, Vitesse 4.5', rest:'Continu', tip:'Lâche les mains. Zone 2 : tu peux parler.' }] },
+        { phase:'Douche (19h05–19h10)', exercises:[{ name:'Douche salle de sport', sets:'5 minutes', rest:'-', tip:'Prépare tes affaires la veille !' }] },
+      ]
+    },
+    checklist: ['Boire 2L d\'eau', 'Tupperware préparé', 'Sac de sport prêt', 'Séance Basic Fit ✓', 'Zéro fast-food', 'Dormir avant 23h', 'Amandes bureau ✓']
+  },
+  MARDI: {
+    hasSport: true,
+    sportType: 'FORCE + CARDIO BOXEUR',
+    kcal: 1700, prot: 153,
+    timeline: [
+      { time:'06:30', label:'Réveil', type:'rest', title:'☀️ Réveil', detail:'Grand verre d\'eau. Prépare ton sac de sport.', badge:'rest' },
+      { time:'07:30', label:'Petit-déj', type:'food', title:'🍳 Petit-Déjeuner Salé', detail:'• 3 œufs entiers (150g) brouillés ou au plat\n• 2 tranches blanc de dinde (60g)\n• 2 tranches pain complet (80g)\n• Café/Thé sans sucre', kcal:450, prot:35, badge:'food' },
+      { time:'09:00', label:'Boulot', type:'work', title:'💼 Alternance Compta', detail:'Gourde d\'eau sur le bureau. Tupperware au frigo.', badge:'work' },
+      { time:'12:30', label:'Déjeuner', type:'food', title:'🥡 Tupperware Thon', detail:'• 140g thon au naturel (1 boîte égouttée)\n• 150g pâtes cuites\n• 200g haricots verts (conserve)\n• 1 c.à.s huile d\'olive à froid\nMélanger thon + huile + sel + poivre.', kcal:500, prot:45, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🥜 Collation Anti-Stress', detail:'• 200g Skyr nature\n• 20g cerneaux de noix\n• 1 grand verre d\'eau\nDésamorce le stress de 16h.', kcal:230, prot:23, badge:'food' },
+      { time:'18:00', label:'Sport', type:'sport', title:'🥊 Basic Fit – Séance 2', detail:'Tirage + Cardio Boxeur\n• Voir programme détaillé dans l\'onglet Sport', badge:'sport' },
+      { time:'19:10', label:'Douche', type:'rest', title:'🚿 Douche & Retour', detail:'Douche à la salle.', badge:'rest' },
+      { time:'20:00', label:'Dîner', type:'food', title:'🍽️ Dîner Post-Sport', detail:'• 150g blanc de poulet cuit\n• 150g lentilles cuites\n• 150g champignons (conserve)\nRéchauffer doucement. Les lentilles calent pour la nuit.', kcal:520, prot:50, badge:'food' },
+      { time:'22:30', label:'Coucher', type:'sleep', title:'🌙 Sommeil', detail:'7h30 minimum. Le muscle se construit la nuit !', badge:'sleep' },
+    ],
+    sport: {
+      title: 'MARDI — Séance 2 : TIRAGE + CARDIO',
+      time: '18h00 – 19h10 (70 minutes)',
+      phases: [
+        { phase:'Échauffement (18h00–18h15)', exercises:[{ name:'Rameur', sets:'10 minutes', rest:'Continu', tip:'Redresse la posture. Tire avec le dos.' }] },
+        { phase:'Renfort – Tirage (18h15–18h45)', exercises:[
+          { name:'Tirage Poitrine Poulie Haute', sets:'4 × 10-12 reps', rest:'1min30', tip:'Bomber le torse à la descente.' },
+          { name:'Tirage Horizontal Assis', sets:'3 × 10-12 reps', rest:'1min30', tip:'Resserre les omoplates.' },
+          { name:'Curl Biceps Poulie Basse', sets:'3 × 12 reps', rest:'1min', tip:'Contrôle le mouvement.' },
+        ]},
+        { phase:'Cardio Boxeur (18h45–19h05)', exercises:[{ name:'Marche Inclinée (Tapis)', sets:'20 min – Pente 8, Vitesse 4.5', rest:'Continu', tip:'Focus souffle. Expirer profondément.' }] },
+      ]
+    },
+    checklist: ['Boire 2L d\'eau', 'Tupperware thon prêt', 'Séance Basic Fit ✓', 'Noix au bureau', 'Zéro fast-food', 'Dormir avant 23h']
+  },
+  MERCREDI: {
+    hasSport: false,
+    sportType: 'RÉCUPÉRATION ACTIVE',
+    kcal: 1650, prot: 148,
+    timeline: [
+      { time:'06:30', label:'Réveil', type:'rest', title:'☀️ Réveil', detail:'Grand verre d\'eau. Pas de sac de sport aujourd\'hui !', badge:'rest' },
+      { time:'07:30', label:'Petit-déj', type:'food', title:'🍳 Petit-Déjeuner Salé', detail:'• 3 œufs entiers (150g) – à la poêle\n• 2 tranches blanc de dinde (60g)\n• 2 tranches pain complet (80g)\n• Café/Thé sans sucre', kcal:450, prot:35, badge:'food' },
+      { time:'09:00', label:'Boulot', type:'work', title:'💼 Alternance Compta', detail:'Journée classique. Profite de la récupération musculaire.', badge:'work' },
+      { time:'12:30', label:'Déjeuner', type:'food', title:'🥡 Tupperware Poulet-Riz', detail:'• 150g blanc de poulet cuit\n• 150g riz cuit\n• 200g champignons (conserve)\n• 1 c.à.s huile d\'olive à froid', kcal:550, prot:48, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🥜 Collation Anti-Stress', detail:'• 200g Skyr nature\n• 20g amandes\n• 1 grand verre d\'eau', kcal:220, prot:25, badge:'food' },
+      { time:'18:00', label:'Marche', type:'sport', title:'🚶 Récup Active – Marche Extérieure', detail:'30 minutes de marche à l\'extérieur à Perpignan.\nAutour du Castillet ou dans un parc.\nPas d\'effort intense. Juste aérer l\'esprit !', badge:'sport' },
+      { time:'18:30', label:'Retour', type:'rest', title:'🏠 Retour & Détente', detail:'Prépare ton tupperware du lendemain si besoin.', badge:'rest' },
+      { time:'20:00', label:'Dîner', type:'food', title:'🍽️ Dîner Léger', detail:'• 150g tofu sauté aux épices douces (curry, curcuma)\n• Poêlée de courgettes\n• 100g riz semi-complet', kcal:430, prot:40, badge:'food' },
+      { time:'22:00', label:'Coucher', type:'sleep', title:'🌙 Sommeil Récupérateur', detail:'Coucher plus tôt ce soir. Récupération du système nerveux.', badge:'sleep' },
+    ],
+    sport: null,
+    checklist: ['Boire 2L d\'eau', 'Tupperware prêt', 'Marche 30min extérieur', 'Zéro fast-food', 'Coucher avant 22h30', 'Préparer tupperware Jeudi']
+  },
+  JEUDI: {
+    hasSport: true,
+    sportType: 'JAMBES + CARDIO BOXEUR',
+    kcal: 1700, prot: 153,
+    timeline: [
+      { time:'06:30', label:'Réveil', type:'rest', title:'☀️ Réveil', detail:'Grand verre d\'eau. Prépare ton sac de sport.', badge:'rest' },
+      { time:'07:30', label:'Petit-déj', type:'food', title:'🍳 Petit-Déjeuner Salé', detail:'• 3 œufs entiers (150g) brouillés\n• 2 tranches blanc de dinde (60g)\n• 2 tranches pain complet (80g)\n• Café/Thé sans sucre', kcal:450, prot:35, badge:'food' },
+      { time:'09:00', label:'Boulot', type:'work', title:'💼 Alternance Compta', detail:'Bois régulièrement. Tupperware au frigo.', badge:'work' },
+      { time:'12:30', label:'Déjeuner', type:'food', title:'🥡 Tupperware Thon-Pâtes', detail:'• 140g thon au naturel (1 boîte égouttée)\n• 150g pâtes cuites\n• 200g haricots verts\n• 1 c.à.s huile d\'olive à froid', kcal:500, prot:45, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🥜 Collation Anti-Stress', detail:'• 200g Skyr nature\n• 20g noix de cajou\n• 1 grand verre d\'eau', kcal:230, prot:23, badge:'food' },
+      { time:'18:00', label:'Sport', type:'sport', title:'🥊 Basic Fit – Séance 3', detail:'Jambes + Cardio Boxeur\n• Voir programme détaillé dans l\'onglet Sport', badge:'sport' },
+      { time:'19:10', label:'Douche', type:'rest', title:'🚿 Douche & Retour', badge:'rest' },
+      { time:'20:00', label:'Dîner', type:'food', title:'🍽️ Dîner Post-Sport', detail:'• 150g blanc de poulet cuit\n• 150g lentilles cuites\n• 150g champignons (conserve)\nLes lentilles calent pour la nuit.', kcal:520, prot:50, badge:'food' },
+      { time:'22:30', label:'Coucher', type:'sleep', title:'🌙 Sommeil', detail:'7h30 minimum.', badge:'sleep' },
+    ],
+    sport: {
+      title: 'JEUDI — Séance 3 : JAMBES + CARDIO',
+      time: '18h00 – 19h10 (70 minutes)',
+      phases: [
+        { phase:'Échauffement (18h06–18h15)', exercises:[{ name:'Vélo Elliptique ou Rameur', sets:'10 minutes', rest:'Continu', tip:'Prépare les rotules et les hanches.' }] },
+        { phase:'Renfort – Jambes (18h15–18h45)', exercises:[
+          { name:'Presse à Cuisses (Leg Press)', sets:'4 × 10-12 reps', rest:'1min30', tip:'Pieds à plat. Ne jamais tendre les genoux à fond.' },
+          { name:'Leg Extension (Quadriceps)', sets:'3 × 12 reps', rest:'1min30', tip:'Mouvement contrôlé.' },
+          { name:'Fentes Arrières (Poids de corps)', sets:'3 × 10 reps/jambe', rest:'1min30', tip:'Équilibre et stabilité.' },
+        ]},
+        { phase:'Cardio Boxeur (18h45–19h05)', exercises:[{ name:'Marche Inclinée (Tapis)', sets:'20 min – Pente 8, Vitesse 4.5', rest:'Continu', tip:'Jambes pré-fatiguées → brûlage décuplé.' }] },
+      ]
+    },
+    checklist: ['Boire 2L d\'eau', 'Tupperware thon prêt', 'Sac de sport prêt', 'Séance Jambes ✓', 'Zéro fast-food', 'Dormir avant 23h']
+  },
+  VENDREDI: {
+    hasSport: true,
+    sportType: 'CARDIO LONG + GAINAGE',
+    kcal: 1700, prot: 153,
+    timeline: [
+      { time:'06:30', label:'Réveil', type:'rest', title:'☀️ Réveil – Dernier Jour de Semaine !', detail:'Dernier effort de la semaine. Grand verre d\'eau. Sac de sport prêt !', badge:'rest' },
+      { time:'07:30', label:'Petit-déj', type:'food', title:'🍳 Petit-Déjeuner Salé', detail:'• 3 œufs entiers (150g)\n• 2 tranches blanc de dinde (60g)\n• 2 tranches pain complet (80g)\n• Café/Thé sans sucre', kcal:450, prot:35, badge:'food' },
+      { time:'09:00', label:'Boulot', type:'work', title:'💼 Alternance Compta', detail:'Dernier jour de la semaine ! Bien s\'hydrater.', badge:'work' },
+      { time:'12:30', label:'Déjeuner', type:'food', title:'🥡 Tupperware Poulet-Riz', detail:'• 150g blanc de poulet cuit\n• 150g riz cuit\n• 200g champignons (conserve)\n• 1 c.à.s huile d\'olive à froid', kcal:550, prot:48, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🥜 Collation Anti-Stress', detail:'• 200g Skyr nature\n• 20g amandes\n• 1 grand verre d\'eau', kcal:220, prot:25, badge:'food' },
+      { time:'18:00', label:'Sport', type:'sport', title:'🥊 Basic Fit – Séance 4 (LE COFFRE !)', detail:'Cardio Long + Gainage\n• Voir programme détaillé dans l\'onglet Sport', badge:'sport' },
+      { time:'19:25', label:'Douche', type:'rest', title:'🚿 Douche & Fierté', detail:'Tu as complété ta semaine ! 4/4 séances. Bravo.', badge:'rest' },
+      { time:'20:00', label:'Dîner', type:'food', title:'🍽️ Dîner de Victoire', detail:'• 150g viande hachée 5% cuite\n• 200g pommes de terre vapeur\n• 200g haricots verts\nBien mérité !', kcal:480, prot:45, badge:'food' },
+      { time:'22:30', label:'Coucher', type:'sleep', title:'🌙 Repos du Guerrier', detail:'Semaine accomplie ! Récupération musculaire maximale.', badge:'sleep' },
+    ],
+    sport: {
+      title: 'VENDREDI — Séance 4 : LE COFFRE (Cardio Long + Gainage)',
+      time: '18h00 – 19h25 (85 minutes)',
+      phases: [
+        { phase:'Échauffement (18h06–18h10)', exercises:[{ name:'Vélo Statique', sets:'5 minutes', rest:'Continu', tip:'Détente musculaire douce.' }] },
+        { phase:'Le Coffre – Cardio Long (18h10–18h50)', exercises:[{ name:'Elliptique ou Tapis de Course', sets:'40 minutes continus', rest:'Continu', tip:'Endurance fondamentale. Construction capacité pulmonaire.' }] },
+        { phase:'Le Bouclier – Gainage (18h50–19h05)', exercises:[
+          { name:'Crunch Poulie Haute', sets:'3 × 15 reps', rest:'1min', tip:'Renforce le core.' },
+          { name:'Gainage Planche', sets:'3 × 45 sec', rest:'1min', tip:'Protège les lombaires.' },
+          { name:'Rotations Obliques', sets:'3 × 12/côté', rest:'1min', tip:'Taille de boxeur !' },
+        ]},
+      ]
+    },
+    checklist: ['Boire 2L d\'eau', 'Sac de sport prêt', 'Séance Cardio Long ✓', 'Gainage ✓', 'Zéro fast-food', 'Préparer courses week-end', 'SORTIR SAMEDI SOIR']
+  },
+  SAMEDI: {
+    hasSport: false,
+    sportType: 'REPOS + BATCH-COOKING',
+    kcal: 2000, prot: 120,
+    timeline: [
+      { time:'09:00', label:'Réveil', type:'rest', title:'☀️ Réveil Tranquille', detail:'Week-end ! Prends ton temps. Grand verre d\'eau.', badge:'rest' },
+      { time:'09:30', label:'Petit-déj', type:'food', title:'🥞 Petit-Déjeuner Weekend', detail:'• 3 œufs entiers\n• 2 tranches pain complet\n• 1 fruit\nPrends le temps de manger tranquillement.', kcal:400, prot:25, badge:'food' },
+      { time:'10:00', label:'Cuisine', type:'sport', title:'🍳 BATCH-COOKING DE LA SEMAINE', detail:'1 heure en musique pour préparer toute la semaine !\n• Cuire 200g riz + 200g pâtes (cru)\n• Cuire 600g blancs de poulet en dés\n• Cuire 400g viande hachée 5%\n• Cuire 600g pommes de terre\n• Assembler les 5 tupperwares\nDétail dans l\'onglet Nutrition.', badge:'sport' },
+      { time:'11:30', label:'Marche', type:'rest', title:'🌅 Marche à Perpignan', detail:'30 minutes dehors au soleil !\nCastillet, les Quais, un parc...\nVitamine D + reset mental. OBLIGATION !', badge:'rest' },
+      { time:'13:00', label:'Déjeuner', type:'food', title:'🥩 Déjeuner Plaisir Contrôlé', detail:'• 200g steak haché 5%\n• 250g pommes de terre sautées (1 c.à.s huile)\n• Salade verte à volonté\nRepas plaisir cuisiné à la maison.', kcal:600, prot:45, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🍫 Collation Détente', detail:'• 200g Skyr\n• 1 carré chocolat noir (>70%)\nDétente méritée.', kcal:180, prot:20, badge:'food' },
+      { time:'20:30', label:'Dîner', type:'food', title:'🍕 Dîner Sortie / Plaisir (RÈGLE 80/20)', detail:'OBLIGATION : Sors de l\'appartement !\nRestaurant, commande, ou bon plat maison.\nEx: viande + frites, pizza fine, burger maison...\nArrête quand tu n\'as plus faim. Pas de goinfrage.', kcal:800, prot:30, badge:'food' },
+    ],
+    sport: null,
+    checklist: ['Batch-cooking 1h (musique !)', 'Assembler 5 tupperwares', 'Marche 30min au soleil', 'SORTIR le soir', 'Préparer sac sport lundi', 'Boire 1.5L d\'eau']
+  },
+  DIMANCHE: {
+    hasSport: false,
+    sportType: 'REPOS TOTAL + RESET',
+    kcal: 1650, prot: 140,
+    timeline: [
+      { time:'07:30', label:'Réveil', type:'rest', title:'☀️ Réveil Reset', detail:'Grand verre d\'eau. C\'est le jour du reset complet.', badge:'rest' },
+      { time:'08:00', label:'Petit-déj', type:'food', title:'🍳 Petit-Déjeuner Salé', detail:'• 3 œufs entiers (150g)\n• 2 tranches blanc de dinde (60g)\n• 2 tranches pain complet (80g)\n• Café/Thé sans sucre', kcal:450, prot:35, badge:'food' },
+      { time:'10:00', label:'Détente', type:'rest', title:'🌳 Marche Extérieure & Air Frais', detail:'30 à 45 minutes de marche à Perpignan.\nReset mental avant la semaine.', badge:'rest' },
+      { time:'12:30', label:'Déjeuner', type:'food', title:'🍗 Déjeuner Dimanche', detail:'• 150g blanc de poulet cuit\n• 150g riz cuit\n• 200g champignons (conserve)\n• 1 c.à.s huile d\'olive à froid', kcal:550, prot:48, badge:'food' },
+      { time:'16:30', label:'Collation', type:'food', title:'🥜 Collation', detail:'• 200g Skyr nature\n• 20g amandes', kcal:220, prot:25, badge:'food' },
+      { time:'17:00', label:'Prep', type:'sport', title:'🥊 Préparer la Semaine', detail:'• Sac de sport lundi prêt\n• Tupperwares vérifiés\n• Liste de courses si besoin\n• Réviser le programme de la semaine', badge:'sport' },
+      { time:'20:00', label:'Dîner', type:'food', title:'🥣 Dîner Léger (Dimanche)', detail:'• 150g viande hachée 5% cuite\n• 200g pommes de terre vapeur\n• 200g haricots verts (conserve)\nRepas léger pour bien dormir.', kcal:480, prot:45, badge:'food' },
+      { time:'22:00', label:'Coucher', type:'sleep', title:'🌙 Coucher Tôt – Semaine qui Commence !', detail:'Demain c\'est lundi. Dors tôt pour être au top.\nObjectif : 7h30 minimum.', badge:'sleep' },
+    ],
+    sport: null,
+    checklist: ['Vérifier tupperwares', 'Préparer sac sport lundi', 'Marche extérieure', 'Peser son poids (lundi matin)', 'Recharger casque/écouteurs', 'Boire 1.5L d\'eau']
+  }
+};
+
+const shopData = [
+  { cat: '🥩 Viandes', items: [
+    { name: 'Blancs de poulet / filets de dinde', qty: '1 kg' },
+    { name: 'Viande de bœuf hachée (5% MG max)', qty: '800 g' },
+  ]},
+  { cat: '🐟 Conserves Poisson', items: [
+    { name: 'Thon entier au naturel (grosses boîtes)', qty: '3 boîtes' },
+  ]},
+  { cat: '🥚 Frais', items: [
+    { name: 'Œufs plein air', qty: '24 œufs' },
+    { name: 'Blanc de dinde en tranches (charcuterie)', qty: '2 paquets' },
+  ]},
+  { cat: '🥛 Laitages', items: [
+    { name: 'Skyr nature (gros format)', qty: '1,5 kg (~3 pots)' },
+  ]},
+  { cat: '🌾 Féculents', items: [
+    { name: 'Riz basmati', qty: '1 paquet' },
+    { name: 'Pâtes complètes ou classiques', qty: '1 paquet' },
+    { name: 'Pommes de terre', qty: '2 kg' },
+    { name: 'Lentilles en conserve ou sèches', qty: '1 boîte/paquet' },
+  ]},
+  { cat: '🍞 Boulangerie', items: [
+    { name: 'Pain complet tranché ou pain de mie complet', qty: '1 grand sachet' },
+  ]},
+  { cat: '🥦 Légumes (Conserves)', items: [
+    { name: 'Champignons entiers ou émincés (boîtes)', qty: '3 grandes boîtes' },
+    { name: 'Haricots verts extra-fins (boîtes)', qty: '3 grandes boîtes' },
+  ]},
+  { cat: '🥜 Épicerie', items: [
+    { name: 'Amandes entières naturelles (non salées)', qty: '250 g' },
+    { name: 'Noix (cerneaux)', qty: '200 g' },
+  ]},
+  { cat: '🫒 Huile', items: [
+    { name: 'Huile d\'olive extra-vierge', qty: '1 bouteille' },
+  ]},
+];
+
+const weekTargets = [
+  { sem:'Semaine 1', date:'09/06/2025', cible:114 },
+  { sem:'Semaine 2', date:'16/06/2025', cible:113 },
+  { sem:'Semaine 3', date:'23/06/2025', cible:112 },
+  { sem:'Semaine 4', date:'30/06/2025', cible:111 },
+  { sem:'Semaine 5', date:'07/07/2025', cible:110 },
+  { sem:'Semaine 6', date:'14/07/2025', cible:109 },
+  { sem:'Semaine 7', date:'21/07/2025', cible:108 },
+  { sem:'Semaine 8', date:'28/07/2025', cible:107 },
+  { sem:'Semaine 9', date:'04/08/2025', cible:106 },
+];
+
+// ===================== STATE =====================
+let currentDay = 0; // 0=Lundi
+let currentTab = 'today';
+let checklistState = {};
+let shopState = {};
+let weightLog = {};
+let chargesLog = {};
+
+function loadState() {
+  try {
+    checklistState = JSON.parse(localStorage.getItem('checklistState') || '{}');
+    shopState = JSON.parse(localStorage.getItem('shopState') || '{}');
+    weightLog = JSON.parse(localStorage.getItem('weightLog') || '{}');
+    chargesLog = JSON.parse(localStorage.getItem('chargesLog') || '{}');
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem('checklistState', JSON.stringify(checklistState));
+  localStorage.setItem('shopState', JSON.stringify(shopState));
+  localStorage.setItem('weightLog', JSON.stringify(weightLog));
+  localStorage.setItem('chargesLog', JSON.stringify(chargesLog));
+}
+
+// ===================== CLOCK =====================
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('liveTime').textContent = h + ':' + m;
+  updateDayProgress(now);
+}
+
+function isCurrentlyActive(timeStr) {
+  const now = new Date();
+  const [h,m] = timeStr.split(':').map(Number);
+  const itemMinutes = h*60 + m;
+  const nowMinutes = now.getHours()*60 + now.getMinutes();
+  const todayDayIndex = (now.getDay() + 6) % 7; // 0=Lundi
+  return todayDayIndex === currentDay && Math.abs(nowMinutes - itemMinutes) < 90;
+}
+
+function updateDayProgress(now) {
+  const nowMin = now.getHours()*60 + now.getMinutes();
+  // Day: 6:30 (390) to 22:30 (1350)
+  const start = 390, end = 1350;
+  const pct = Math.max(0, Math.min(100, ((nowMin - start)/(end-start))*100));
+  const bar = document.getElementById('dayProgressBar');
+  const val = document.getElementById('dayProgressVal');
+  if (bar) bar.style.width = pct.toFixed(0) + '%';
+  if (val) val.textContent = pct.toFixed(0) + '%';
+}
+
+// ===================== RENDER TODAY =====================
+function getDayData() {
+  return scheduleData[DAYS[currentDay]];
+}
+
+function renderToday() {
+  const data = getDayData();
+  const dayName = DAYS[currentDay];
+
+  // Stats
+  document.getElementById('statKcal').textContent = data.kcal;
+  document.getElementById('statProt').textContent = data.prot + 'g';
+  document.getElementById('statSport').textContent = data.hasSport ? '🥊' : '🚶';
+  document.getElementById('statSportLbl').textContent = data.hasSport ? 'Séance' : 'Repos actif';
+  document.getElementById('macroKcal').textContent = data.kcal;
+  document.getElementById('macroProt').textContent = data.prot + 'g';
+
+  // Day label
+  const isToday = (new Date().getDay() + 6) % 7 === currentDay;
+  document.getElementById('dayLabel').textContent = '📅 ' + DAY_LABELS[currentDay].toUpperCase() + (isToday ? ' — AUJOURD\'HUI' : '') + ' – PLANNING HEURE PAR HEURE';
+
+  // Timeline
+  const tlEl = document.getElementById('timeline');
+  tlEl.innerHTML = '';
+  data.timeline.forEach((item, i) => {
+    const active = isCurrentlyActive(item.time);
+    const div = document.createElement('div');
+    div.className = 'timeline-item';
+    div.style.animationDelay = (i * 0.05) + 's';
+    const badgeClass = `badge-${item.badge}`;
+    const badgeLabels = { food:'🍽️ Repas', sport:'🥊 Sport', rest:'⏸️ Pause', work:'💼 Travail', sleep:'🌙 Sommeil' };
+    const detailId = `detail-${i}`;
+    div.innerHTML = `
+      <div class="timeline-time">
+        <div class="time-label">${item.time}</div>
+      </div>
+      <div class="timeline-connector">
+        <div class="timeline-dot" style="${item.badge==='food'?'background:#10b981;box-shadow:0 0 8px #10b981':item.badge==='sport'?'background:#f97316':item.badge==='sleep'?'background:#334155':item.badge==='work'?'background:#6366f1':''}"></div>
+        <div class="timeline-line"></div>
+      </div>
+      <div class="timeline-card ${active?'active-now':''}" onclick="toggleDetail('${detailId}')">
+        <span class="tc-badge ${badgeClass}">${badgeLabels[item.badge]||item.badge}</span>
+        <div class="tc-title">${item.title}</div>
+        <div class="tc-detail" id="${detailId}">${(item.detail||'').replace(/\n/g,'<br/>')}${item.kcal ? `<div class="tc-kcal"><span class="kcal-chip">🔥 ${item.kcal} kcal</span><span class="kcal-chip prot">💪 ${item.prot}g prot.</span></div>` : ''}</div>
+      </div>`;
+    tlEl.appendChild(div);
+  });
+
+  // Sport block
+  const sportEl = document.getElementById('sportBlock');
+  sportEl.innerHTML = '';
+  if (data.sport) {
+    let html = `<div class="section-title">🏋️ PROGRAMME DE SÉANCE</div>
+    <div class="sport-block">
+      <div class="sport-header">
+        <div class="sport-icon">🥊</div>
+        <div><div class="sport-title">${data.sport.title}</div><div class="sport-time">${data.sport.time}</div></div>
+      </div>
+      <div class="exercise-list">`;
+    let exIdx = 1;
+    data.sport.phases.forEach(phase => {
+      html += `<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin:10px 0 6px;padding:0 2px">${phase.phase}</div>`;
+      phase.exercises.forEach(ex => {
+        html += `<div class="exercise-row">
+          <div class="ex-num">${exIdx++}</div>
+          <div class="ex-info">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-detail">${ex.tip}</div>
+          </div>
+          <div class="ex-sets">${ex.sets}</div>
+        </div>`;
+      });
+    });
+    html += `</div></div>`;
+    sportEl.innerHTML = html;
+  } else if (dayName === 'MERCREDI') {
+    sportEl.innerHTML = `<div class="section-title">🚶 RÉCUPÉRATION ACTIVE</div>
+    <div class="tip-card">
+      <div class="tip-emoji">🌅</div>
+      <div class="tip-title">Marche 30 min à Perpignan</div>
+      <div class="tip-text">Pas de Basic Fit aujourd'hui. Marche à l'extérieur pour récupérer le système nerveux et l'esprit. Autour du Castillet ou dans un parc. Vitamines D = essentiel !</div>
+    </div>`;
+  }
+
+  // Checklist
+  const clEl = document.getElementById('checklist');
+  clEl.innerHTML = '';
+  const clKey = `${dayName}_${getWeekKey()}`;
+  data.checklist.forEach((item, i) => {
+    const key = `${clKey}_${i}`;
+    const done = !!checklistState[key];
+    const div = document.createElement('div');
+    div.className = `check-item ${done?'done':''}`;
+    div.onclick = () => {
+      checklistState[key] = !checklistState[key];
+      saveState();
+      renderToday();
+    };
+    div.innerHTML = `<div class="check-box"></div><div class="check-text">${item}</div>`;
+    clEl.appendChild(div);
+  });
+}
+
+function toggleDetail(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.toggle('open');
+}
+
+// ===================== SELECT DAY =====================
+function selectDay(idx) {
+  currentDay = idx;
+  document.querySelectorAll('.day-btn').forEach((b,i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  renderToday();
+}
+
+function getWeekKey() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 1);
+  const week = Math.ceil(((now - start) / 86400000 + start.getDay() + 1) / 7);
+  return `${now.getFullYear()}_w${week}`;
+}
+
+// ===================== RENDER NUTRITION =====================
+function renderNutrition() {
+  const el = document.getElementById('nutritionContent');
+  const days = ['LUNDI','MARDI','MERCREDI','JEUDI','VENDREDI','SAMEDI','DIMANCHE'];
+  const dayEmoji = ['💪','💪','🚶','💪','🥊','🍳','🌳'];
+  let html = '';
+  days.forEach((day, di) => {
+    const data = scheduleData[day];
+    const meals = data.timeline.filter(t => t.badge === 'food');
+    html += `<div style="margin-bottom:16px">
+      <div style="font-size:14px;font-weight:800;color:var(--text);margin-bottom:8px;display:flex;align-items:center;gap:8px">
+        <span style="background:rgba(249,115,22,0.15);color:var(--accent);padding:4px 10px;border-radius:8px;font-size:12px">${dayEmoji[di]} ${day}</span>
+        <span style="font-size:11px;color:var(--muted)">${data.kcal} kcal · ${data.prot}g prot</span>
+      </div>`;
+    meals.forEach(m => {
+      html += `<div style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+          <div style="font-size:13px;font-weight:700">${m.time} · ${m.title}</div>
+          ${m.kcal ? `<div style="font-size:11px;color:var(--accent);font-weight:600">${m.kcal}kcal</div>` : ''}
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6">${(m.detail||'').replace(/\n/g,'<br/>')}</div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  el.innerHTML = html;
+
+  // Grammages
+  const gr = document.getElementById('grammagesContent');
+  const items = [
+    ['Blanc de Poulet / Dinde','200g cru','≈ 150g cuit','220 kcal / 45g prot'],
+    ['Viande hachée 5% MG','200g cru','≈ 150g cuit','250 kcal / 40g prot'],
+    ['Thon au naturel (boîte)','N/A','140g net égoutté','160 kcal / 35g prot'],
+    ['Riz blanc/basmati','60g cru','≈ 150-180g cuit','220 kcal / 5g prot'],
+    ['Pâtes','60g cru','≈ 150-180g cuit','220 kcal / 7g prot'],
+    ['Pommes de terre','200g','200g (bouilli/vapeur)','170 kcal / 4g prot'],
+    ['Lentilles vertes/corail','60g cru','≈ 150g cuit','210 kcal / 15g prot'],
+    ['Légumes (Haricots, Champignons)','200-300g (conserve)','200-300g','≈ 50 kcal / fibres'],
+    ['Huile d\'olive','1 c.à.s (15ml)','À froid','135 kcal / lipides'],
+  ];
+  let grHtml = '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px">';
+  grHtml += '<tr><th style="text-align:left;padding:8px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)">Aliment</th><th style="padding:8px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)">Cru</th><th style="padding:8px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)">Cuit</th><th style="padding:8px;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)">Calories</th></tr>';
+  items.forEach((row,i) => {
+    grHtml += `<tr style="background:${i%2?'rgba(255,255,255,0.02)':''}">
+      <td style="padding:8px;font-weight:600;color:var(--text)">${row[0]}</td>
+      <td style="padding:8px;color:var(--muted);text-align:center">${row[1]}</td>
+      <td style="padding:8px;color:var(--accent);text-align:center;font-weight:700">${row[2]}</td>
+      <td style="padding:8px;color:var(--accent2);text-align:right;font-size:11px">${row[3]}</td>
+    </tr>`;
+  });
+  grHtml += '</table></div>';
+  gr.innerHTML = grHtml;
+}
+
+// ===================== RENDER SPORT =====================
+function renderSport() {
+  const el = document.getElementById('sportWeekContent');
+  const weeks = [
+    { day:'LUNDI', icon:'💪', label:'Séance 1 – Poussée + Cardio', time:'18h00 – 19h10', type:'FORCE + CARDIO' },
+    { day:'MARDI', icon:'💪', label:'Séance 2 – Tirage + Cardio', time:'18h00 – 19h10', type:'FORCE + CARDIO' },
+    { day:'MERCREDI', icon:'🚶', label:'Récup Active – Marche 30min', time:'18h00 – 18h30', type:'ACTIF LÉGER' },
+    { day:'JEUDI', icon:'🦵', label:'Séance 3 – Jambes + Cardio', time:'18h00 – 19h10', type:'FORCE + CARDIO' },
+    { day:'VENDREDI', icon:'🫁', label:'Séance 4 – Cardio Long + Gainage', time:'18h00 – 19h25', type:'CARDIO LONG' },
+    { day:'SAMEDI', icon:'🍳', label:'Repos + Batch-cooking', time:'10h00 – 12h00', type:'CUISINE SANTÉ' },
+    { day:'DIMANCHE', icon:'🌳', label:'Repos complet + Marche', time:'Libre', type:'DÉTENTE' },
+  ];
+  let html = '';
+  weeks.forEach(w => {
+    html += `<div style="display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:8px">
+      <div style="width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,rgba(249,115,22,0.2),rgba(220,38,38,0.1));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0">${w.icon}</div>
+      <div style="flex:1">
+        <div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.5px">${w.day} · ${w.type}</div>
+        <div style="font-size:13px;font-weight:700;margin:2px 0">${w.label}</div>
+        <div style="font-size:11px;color:var(--muted)">${w.time}</div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML = html;
+
+  // Charges tracker
+  const ct = document.getElementById('chargesTracker');
+  const exercises = ['Développé Assis (Pectoraux)','Développé Épaules Guidé','Tirage Poitrine (Dos)','Tirage Horizontal Assis','Presse à Cuisses (Jambes)','Leg Extension (Quadriceps)'];
+  const targets = ['4 × 10','3 × 10','4 × 10','3 × 10','4 × 12','3 × 12'];
+  let ctHtml = '';
+  exercises.forEach((ex, i) => {
+    const key = `charge_${i}`;
+    const val = chargesLog[key] || '';
+    ctHtml += `<div style="margin-bottom:10px">
+      <div style="font-size:12px;font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between">
+        <span>${ex}</span><span style="color:var(--muted);font-size:11px">${targets[i]}</span>
+      </div>
+      <div style="display:flex;gap:6px">
+        ${['S1','S2','S3','S4'].map((s,si) => {
+          const k = `${key}_${si}`;
+          const v = chargesLog[k] || '';
+          return `<input type="number" placeholder="${s}" value="${v}" 
+            style="flex:1;background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-family:Inter,sans-serif;font-size:13px;font-weight:700;text-align:center;width:0"
+            onchange="saveCharge('${k}',this.value)" min="0" max="300" step="2.5" />`;
+        }).join('')}
+        <div style="display:flex;align-items:center;padding:0 6px;font-size:10px;color:var(--muted);white-space:nowrap">kg</div>
+      </div>
+    </div>`;
+  });
+  ct.innerHTML = ctHtml;
+}
+
+function saveCharge(key, val) {
+  chargesLog[key] = val;
+  saveState();
+}
+
+// ===================== RENDER SHOP =====================
+function renderShop() {
+  const el = document.getElementById('shopContent');
+  let html = '';
+  shopData.forEach(cat => {
+    html += `<div class="shop-category">
+      <div class="shop-cat-title">${cat.cat}</div>`;
+    cat.items.forEach((item, i) => {
+      const key = `${cat.cat}_${i}`;
+      const got = !!shopState[key];
+      html += `<div class="shop-item ${got?'got':''}" onclick="toggleShop('${key}',this)">
+        <span class="shop-name">${item.name}</span>
+        <span class="shop-qty">${got ? '✓ ' : ''}${item.qty}</span>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  // Reset button
+  html += `<button onclick="resetShop()" style="width:100%;padding:14px;background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.2);border-radius:12px;color:#f43f5e;font-family:Inter,sans-serif;font-size:13px;font-weight:700;cursor:pointer;margin-top:10px">🗑️ Réinitialiser la liste</button>`;
+  el.innerHTML = html;
+}
+
+function toggleShop(key, el) {
+  shopState[key] = !shopState[key];
+  saveState();
+  el.classList.toggle('got', shopState[key]);
+  const nameEl = el.querySelector('.shop-name');
+  const qtyEl = el.querySelector('.shop-qty');
+  if (nameEl) nameEl.style.textDecoration = shopState[key] ? 'line-through' : '';
+  if (qtyEl) qtyEl.style.color = shopState[key] ? 'var(--accent3)' : 'var(--muted)';
+}
+
+function resetShop() {
+  Object.keys(shopState).forEach(k => delete shopState[k]);
+  saveState();
+  renderShop();
+}
+
+// ===================== RENDER PROGRESS =====================
+function renderProgress() {
+  const el = document.getElementById('weekTracker');
+  let html = '';
+  const startWeight = 114;
+  const endWeight = 106;
+  weekTargets.forEach(w => {
+    const actual = weightLog[w.date] || null;
+    let statusClass = 'pending', statusText = '— à peser';
+    if (actual !== null) {
+      if (actual <= w.cible) { statusClass = 'on-track'; statusText = `${actual} kg ✅`; }
+      else if (actual - w.cible <= 1) { statusClass = 'on-track'; statusText = `${actual} kg 🟡`; }
+      else { statusClass = 'late'; statusText = `${actual} kg 🔴`; }
+    }
+    html += `<div class="week-row">
+      <div>
+        <div class="week-label">${w.sem}</div>
+        <div class="week-target">${w.date} · Cible: ${w.cible} kg</div>
+      </div>
+      <div class="week-actual ${statusClass}">${statusText}</div>
+    </div>`;
+  });
+  el.innerHTML = html;
+
+  // Global progress
+  const latestActual = Object.values(weightLog).map(Number).filter(v=>!isNaN(v));
+  const currentWeight = latestActual.length ? Math.min(...latestActual) : startWeight;
+  const pct = Math.max(0, Math.min(100, ((startWeight - currentWeight) / (startWeight - endWeight)) * 100));
+  document.getElementById('globalProgressVal').textContent = pct.toFixed(0) + '%';
+  document.getElementById('globalProgressBar').style.width = pct + '%';
+}
+
+function saveWeight() {
+  const input = document.getElementById('weightInput');
+  const val = parseFloat(input.value);
+  if (isNaN(val) || val < 90 || val > 130) {
+    alert('Entre un poids valide entre 90 et 130 kg.');
+    return;
+  }
+  // Find nearest monday
+  const now = new Date();
+  const day = now.getDay();
+  const diff = day === 1 ? 0 : (day === 0 ? -6 : 1 - day);
+  const monday = new Date(now);
+  monday.setDate(now.getDate() + diff);
+  const key = `${String(monday.getDate()).padStart(2,'0')}/${String(monday.getMonth()+1).padStart(2,'0')}/${monday.getFullYear()}`;
+  weightLog[key] = val;
+  saveState();
+  input.value = '';
+  renderProgress();
+  // Show feedback
+  const btn = document.querySelector('.weight-save-btn');
+  btn.textContent = '✓ Sauvé !';
+  btn.style.background = 'var(--accent3)';
+  setTimeout(() => { btn.textContent = 'Sauver'; btn.style.background = ''; }, 2000);
+}
+
+// ===================== TAB SWITCH =====================
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${tab}`).classList.add('active');
+  document.getElementById(`nav-${tab}`).classList.add('active');
+  
+  if (tab === 'nutrition') renderNutrition();
+  else if (tab === 'sport') renderSport();
+  else if (tab === 'shop') renderShop();
+  else if (tab === 'progress') renderProgress();
+  else renderToday();
+}
+
+// ===================== INIT =====================
+function init() {
+  loadState();
+  
+  // Set today's day
+  const todayIdx = (new Date().getDay() + 6) % 7;
+  selectDay(todayIdx);
+  
+  updateClock();
+  setInterval(updateClock, 10000);
+  
+  renderToday();
+  updateDayProgress(new Date());
+}
+
+init();
+</script>
+</body>
+</html>
